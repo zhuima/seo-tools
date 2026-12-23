@@ -117,7 +117,17 @@ async function checkPage(path) {
   const ads = anchors.filter(tag => tag.href === promotion);
   assert.equal(ads.length, path === "/" ? 3 : 2, "Unexpected GamsGo link count");
   assert(ads.every(tag => /\bsponsored\b/.test(tag.rel) && /\bnofollow\b/.test(tag.rel)), "Missing sponsored or nofollow");
-  assert(page.includes("推广") && !page.includes("xiaobaot.best"), "Incorrect promotion");
+  assert(!page.includes("xiaobaot.best"), "Obsolete promotion");
+  const placements = [...page.matchAll(/<(?:div|aside)\b[^>]*data-nosnippet[^>]*>[\s\S]*?<\/a>/gi)]
+    .map(([html]) => html).filter(html => html.includes(promotion));
+  assert.equal(placements.length, ads.length, "Missing promotion wrapper");
+  for (const placement of placements) {
+    assert(placement.includes("Sponsored") && placement.includes("GamsGo"), "Missing English ad label");
+    assert(!/\p{Script=Han}|lang="zh/iu.test(placement), "Non-English GamsGo promotion");
+  }
+  if (path === "/") {
+    assert(page.includes("View GamsGo deals") && page.includes("USD"), "Missing English deal details");
+  }
   const graph = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
     .flatMap(([, body]) => JSON.parse(body)["@graph"] || []);
   assert(graph.some(node => node["@type"] === "WebSite"), "Missing WebSite JSON-LD");

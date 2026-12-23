@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GamsGoLink } from "@/app/components/gamsgo-promotion";
 
 export default function Header() {
   return (
@@ -7,11 +8,8 @@ export default function Header() {
         <a href="/" className="shrink-0">
           <Image src="/logo.png" alt="Awesome SEO Tools home" width={94} height={94} className="h-auto w-12 min-[360px]:w-16 sm:w-24" priority />
         </a>
-        <div lang="zh-CN" data-nosnippet="" className="ml-auto mr-1 min-w-0 text-right sm:mr-5">
-          <a href="https://www.gamsgo.com/share/5zGER" rel="sponsored nofollow noopener noreferrer" target="_blank" className="inline-flex flex-wrap items-center justify-end gap-y-1 whitespace-nowrap text-xs font-medium text-slate-800 hover:text-orange-800 sm:text-sm">
-            <span className="mr-1 rounded-full bg-orange-700 px-2 py-1 text-[11px] text-white">推广</span>
-            <span>GamsGo · 数字订阅优惠</span>
-          </a>
+        <div data-nosnippet="" className="ml-auto mr-1 min-w-0 text-right sm:mr-5">
+          <GamsGoLink />
         </div>
         <a href="https://www.buymeacoffee.com/zhuima" className="shrink-0" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
           <svg

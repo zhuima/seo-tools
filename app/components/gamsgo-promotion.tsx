@@ -1,19 +1,34 @@
 import styles from "./gamsgo-promotion.module.css";
 
+const link = {
+  href: "https://www.gamsgo.com/share/5zGER",
+  rel: "sponsored nofollow noopener noreferrer",
+  target: "_blank",
+};
+
 const offers = [
-  ["🤖", "ChatGPT Plus", "$4.77/月"],
-  ["🎬", "Netflix 4K", "$3.67/月"],
-  ["📺", "YouTube Premium", "$5.67/月"],
-  ["🎨", "Claude / Midjourney", "查看优惠套餐"],
+  ["🤖", "ChatGPT Plus", "$4.77/mo"],
+  ["🎬", "Netflix 4K", "$3.67/mo"],
+  ["📺", "YouTube Premium", "$5.67/mo"],
+  ["🎨", "Claude / Midjourney", "See plans"],
 ];
+
+export function GamsGoLink() {
+  return (
+    <a {...link} className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 whitespace-nowrap text-xs font-medium text-slate-800 hover:text-orange-800 sm:text-sm">
+      <span className="rounded-full bg-orange-700 px-2 py-1 text-[11px] text-white">Sponsored</span>
+      <span>GamsGo deals</span>
+    </a>
+  );
+}
 
 export default function GamsGoPromotion() {
   return (
-    <aside lang="zh-CN" data-nosnippet="" className={styles.promo} aria-label="GamsGo · 数字订阅优惠">
-      <a className={styles.link} href="https://www.gamsgo.com/share/5zGER" rel="sponsored nofollow noopener noreferrer" target="_blank">
-        <div className={styles.label}><span>推广</span> GamsGo · 数字订阅优惠</div>
-        <p className={styles.heading}>停止给自动续费送钱！<span>数字订阅“打折大招”来了 🚀</span></p>
-        <p className={styles.intro}>AI 效率工具加影音娱乐，月月自动扣款上百刀？试试 GamsGo 订阅拼车，比较常用软件的月费。</p>
+    <aside data-nosnippet="" className={styles.promo} aria-label="GamsGo subscription deals">
+      <a {...link} className={styles.link}>
+        <div className={styles.label}><span>Sponsored</span> GamsGo subscription deals</div>
+        <p className={styles.heading}>Save on AI tools and streaming</p>
+        <p className={styles.intro}>Before you renew, compare your monthly cost with these shared plans on GamsGo.</p>
         <ul className={styles.offers}>
           {offers.map(([icon, name, price]) => (
             <li key={name}>
@@ -23,10 +38,9 @@ export default function GamsGoPromotion() {
           ))}
         </ul>
         <div className={styles.action}>
-          <span>把订阅预算花在刀刃上！实际节省金额取决于原有套餐和订阅组合。</span>
-          <strong>查看 GamsGo 订阅优惠 <span aria-hidden="true">→</span></strong>
+          <p className={styles.note}>Estimated monthly prices in USD. Check plan details, billing cycles and final prices at checkout.</p>
+          <strong>View GamsGo deals <span aria-hidden="true">→</span></strong>
         </div>
-        <p className={styles.note}>推广链接。以上为参考月价，实际套餐内容、订阅周期及价格以 GamsGo 结算页为准。</p>
       </a>
     </aside>
   );
