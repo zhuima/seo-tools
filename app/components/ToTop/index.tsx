@@ -35,6 +35,7 @@ const ScrollToTop = () => {
     <>
       {showTopBtn && (
         <button
+          aria-label="Back to top"
           onClick={goToTop}
           className="fixed bottom-[10%] right-0 z-50 m-5 sm:bottom-[7%] sm:m-0"
         >

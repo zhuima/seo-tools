@@ -1,116 +1,19 @@
-/* eslint-disable @next/next/no-img-element */
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2024-03-14 14:25:32
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2024-06-03 19:07:37
- * @FilePath: /seo/app/components/Header/index.tsx
- * @Description:
- *
- * Copyright (c) 2024 by ${git_name_email}, All Rights Reserved.
- */
-"use client";
-import Link from "next/link";
 import Image from "next/image";
-import { BsGithub, BsTwitter } from "react-icons/bs";
 
-import { usePathname } from "next/navigation";
-
-export default () => {
-  const pathname = usePathname();
+export default function Header() {
   return (
-    <header className="mx-auto w-full max-w-7xl px-4 md:px-10 h-[120px]">
-      <div className="flex items-center">
-        <Link
-          className="bg-cover bg-center px-3 py-3 md:px-4  text-white cursor-pointer"
-          href="/"
-          target="_self"
-          // style={{
-          //   backgroundImage: "url('/logo.svg')",
-          //   backgroundSize: "cover",
-          // }}
-          prefetch
-        >
-          {/* chuhai.tools */}
-          {/* <img src="/logo.png" alt="Essential SEO Tools for SEO Pros in 2024" max-w-xs /> */}
-          <Image
-            src="/logo.png"
-            alt="logo for chuhai.tools - Essential SEO Tools for SEO Pros in 2024"
-            width={138}
-            height={128}
-            style={{ maxWidth: "138px", height: "128px" }}
-          />
-        </Link>
-
-        <div className="flex-1">
-          <ul className=" md:flex float-right text-lg text-slate-700 mr-4 items-center">
-            {/* <li className="mx-4">
-              <Link
-                href="/extension"
-                target="_self"
-                className={
-                  pathname === "/extension"
-                    ? "text-[#2752f4]"
-                    : "hover:text-[#2752f4]"
-                }
-              >
-                Extension
-              </Link>
-            </li>
-            <li className="mx-4">
-              <a
-                href="https://chat.openai.com/g/g-EBKM6RsBl-gpts-works"
-                target="_blank"
-                className="hover:text-[#2752f4]"
-              >
-                GPTs
-              </a>
-            </li> */}
-            {/* <li className="mx-4">
-              <Link
-                href="https://github.com/zhuima"
-                target="_blank"
-                className="hover:text-[#2752f4]"
-                aria-label="GitHub"
-              >
-                <BsGithub className="text-xl" />
-              </Link>
-            </li>
-            <li className="mx-4">
-              <Link
-                href="https://x.com/ilovek8s"
-                target="_blank"
-                className="hover:text-[#2752f4]"
-                aria-label="Twitter"
-              >
-                <BsTwitter className="text-xl" />
-              </Link>
-            </li> */}
-
-            <li className="mx-4">
-              <Link
-                href="https://xiaobaot.best"
-                target="_blank"
-                className="hover:text-[#2752f4]"
-                aria-label="seo.chuhai.tools"
-              >
-                <span className="relative inline-block">
-                  <span className="w-6 h-6 text-gray-700 fill-current">
-                    小报童专栏甄选
-                  </span>
-                  <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
-                    推荐
-                  </span>
-                </span>
-              </Link>
-            </li>
-          </ul>
+    <header className="site-shell">
+      <div className="flex items-center justify-between gap-2 py-2">
+        <a href="/" className="shrink-0">
+          <Image src="/logo.png" alt="Awesome SEO Tools home" width={94} height={94} className="h-auto w-12 min-[360px]:w-16 sm:w-24" priority />
+        </a>
+        <div lang="zh-CN" data-nosnippet="" className="ml-auto mr-1 min-w-0 text-right sm:mr-5">
+          <a href="https://www.gamsgo.com/share/5zGER" rel="sponsored nofollow noopener noreferrer" target="_blank" className="inline-flex flex-wrap items-center justify-end gap-y-1 whitespace-nowrap text-xs font-medium text-slate-800 hover:text-orange-800 sm:text-sm">
+            <span className="mr-1 rounded-full bg-orange-700 px-2 py-1 text-[11px] text-white">推广</span>
+            <span>GamsGo · 数字订阅优惠</span>
+          </a>
         </div>
-        <Link
-          href="https://www.buymeacoffee.com/zhuima"
-          target="_blank"
-          aria-label="Buy me a coffee"
-        >
+        <a href="https://www.buymeacoffee.com/zhuima" className="shrink-0" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
           <svg
             width="27"
             height="39"
@@ -128,8 +31,8 @@ export default () => {
               fill="#0D0C22"
             ></path>
           </svg>
-        </Link>
+        </a>
       </div>
     </header>
   );
-};
+}

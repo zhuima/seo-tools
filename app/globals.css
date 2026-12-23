@@ -2,18 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  background-color: rgb(248 250 252 / var(--tw-bg-opacity));;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  @apply bg-slate-50 text-base;
+body { @apply bg-slate-50 text-base text-slate-700; }
+@layer components {
+  .site-shell { @apply mx-auto w-full max-w-7xl px-4 md:px-10; }
+  .text-link { @apply font-medium text-orange-800 underline underline-offset-4 hover:text-orange-950; }
 }

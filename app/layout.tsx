@@ -1,126 +1,40 @@
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2024-03-14 14:25:32
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2024-06-04 19:31:45
- * @FilePath: /seo/app/layout.tsx
- * @Description:
- *
- * Copyright (c) 2024 by ${git_name_email}, All Rights Reserved.
- */
 import "./globals.css";
-import "react-lazy-load-image-component/src/effects/blur.css";
 import Script from "next/script";
-import { Suspense } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
-
-import ScrollToTop from "@/app/components/ToTop";
-import LoadingSpinner from "@/app/components/LoadingSpinner";
-import Footer from "@/app/components/Footer";
-import Header from "@/app/components/Header";
 import { Inter } from "next/font/google";
-import type { Metadata } from "next";
-// import { siteConfig } from "@/config/site";
+import type { Metadata, Viewport } from "next";
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer";
+import ScrollToTop from "@/app/components/ToTop";
+import { brand, description } from "@/app/lib/seo";
 
 const inter = Inter({ subsets: ["latin"] });
-
+export const viewport: Viewport = {
+  width: "device-width", initialScale: 1, colorScheme: "light", themeColor: "#f8fafc",
+};
 export const metadata: Metadata = {
-  title: "Essential SEO Tools for SEO Pros in 2024",
-  description:
-    "SEO Awesome is a curated list of the best SEO Tools & Blogs in the internet. We are actively searching, and curating the coolest resources out there.",
-  keywords: [
-    "seo tools",
-    "seo analysis tools",
-    "website seo checker",
-    "seo audit tools",
-    "on-page seo tools",
-    "keyword research tools",
-    "free seo tools for small business",
-    "best seo tools for agencies",
-    "top on-page seo analysis tools",
-    "local seo tools for google maps",
-    "seo services",
-    "seo company",
-    "seo agency",
-    "seo consultant",
-    "seo tools usa",
-    "seo analysis tools uk",
-    "best seo tools in canada",
-  ],
-  // alternates: {
-  //   canonical: `https://seo.chuhai.tools`,
-  // },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.ico",
-    apple: "/apple-touch-icon.png",
-  },
-  openGraph: {
-    title: "Essential SEO Tools for SEO Pros in 2024",
-    description: "Essential SEO Tools for SEO Pros in 2024",
-    type: "website",
-    url: "https://seo.chuhai.tools",
-    siteName: "Essential SEO Tools for SEO Pros in 2024",
-    images: "https://img.techrk1688.eu.org/file/8c2f2fb7364e861288426.jpg",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Essential SEO Tools for SEO Pros in 2024",
-    description: "Essential SEO Tools for SEO Pros in 2024",
-    site: "https://seo.chuhai.tools",
-    images: "https://img.techrk1688.eu.org/file/8c2f2fb7364e861288426.jpg",
-  },
+  title: brand, description,
+  icons: { icon: "/favicon.ico", shortcut: "/favicon-16x16.png", apple: "/apple-touch-icon.png" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico" />
-        <Script
-          id="schema-organization"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org/",
-              "@type": "WebSite",
-              name: "Essential SEO Tools for SEO Pros in 2024",
-              url: "https://seo.chuhai.tools/",
-              potentialAction: {
-                "@type": "SearchAction",
-                target: "https://chuhai.tools/?query={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
-            }),
-          }}
-        />
-      </head>
-      {/* Clarity Script */}
-      <Script strategy="lazyOnload" id="clarity-script">
-        {`
-          (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "l7rjuiarul");
-        `}
-      </Script>
       <body className={inter.className}>
-        <main>
-          <Header />
-          <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
-          <Footer />
-          <ScrollToTop />
-        </main>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+        <Header />
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <Footer />
+        <ScrollToTop />
+        <Script strategy="lazyOnload" id="clarity-script">
+          {`(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,"clarity","script","l7rjuiarul");`}
+        </Script>
+        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} />}
       </body>
-      <GoogleAnalytics
-        gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? ""}
-      />
     </html>
   );
 }

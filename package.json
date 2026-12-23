@@ -2,7 +2,9 @@
   "name": "nextjs",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "26.x" },
   "scripts": {
+    "test:seo": "node scripts/check-directory.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

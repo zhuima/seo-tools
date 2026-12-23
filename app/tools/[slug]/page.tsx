@@ -1,143 +1,30 @@
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2024-03-14 14:25:32
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2024-06-06 13:48:57
- * @FilePath: /seo/app/tools/[slug]/page.tsx
- * @Description:
- *
- * Copyright (c) 2024 by ${git_name_email}, All Rights Reserved.
- */
-import Link from "next/link";
-
-import type { Metadata, ResolvingMetadata } from "next";
-import { usePathname } from "next/navigation";
-import { BsDownload } from "react-icons/bs";
-import { Items } from "@/app/types/posts";
+import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getCatalog, getNotes } from "@/app/lib/catalog";
+import { brand, metadataFor } from "@/app/lib/seo";
+import { toolGuides } from "@/app/lib/toolGuides";
 import PostsDetail from "@/app/components/PostsDetail";
-import Image from "next/image";
-import extensionSrc from "@/public/extension.png";
-import { findBySlug, getAllSlugs } from "@/app/services/posts";
-async function getData(slug: string) {
-  if (!slug) {
-    return;
-  }
-  const post = await findBySlug(slug);
-  return post;
+
+type Props = { params: { slug: string } };
+export const revalidate = 3600;
+export function generateStaticParams() { return []; }
+
+async function detail(slug: string) {
+  const tools = await getCatalog();
+  const path = "/tools/" + slug.replace(/(?:\s|%20)+/g, "-");
+  const tool = tools.find(item => item.path === path);
+  if (!tool) notFound();
+  if (tool.path !== "/tools/" + slug) permanentRedirect(tool.path);
+  return { tools, tool };
 }
 
-export async function generateStaticParams() {
-  const slugs = await getAllSlugs();
-  return slugs.map((slug) => ({
-    slug: `about-${slug}`,
-  }));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { tool } = await detail(params.slug);
+  return metadataFor(toolGuides[tool.slug]?.title || tool.title + " | " + brand, tool.description, tool.path);
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
-  const slug = params.slug.split("about-")[1];
-  const post = await getData(slug);
-
-  if (!post) return {};
-
-  return {
-    title: `${post?.metadata.title} | Essential SEO Tools for SEO Pros in 2024`,
-    description: `${post?.metadata.description}`,
-    keywords: [
-      "seo tools",
-      "seo blog",
-      "seo analysis tools",
-      "website seo checker",
-      "seo audit tools",
-      "on-page seo tools",
-      "keyword research tools",
-      "free seo tools for small business",
-      "best seo tools for agencies",
-      "top on-page seo analysis tools",
-      "local seo tools for google maps",
-      "seo services",
-      "seo company",
-      "seo agency",
-      "seo consultant",
-      "seo tools usa",
-      "seo analysis tools uk",
-      "best seo tools in canada",
-    ],
-    icons: {
-      icon: "/favicon.ico",
-      shortcut: "/favicon-16x16.ico",
-      apple: "/apple-touch-icon.png",
-    },
-    alternates: {
-      canonical: "https://seo.chuhai.tools/tools/about-" + post?.metadata.slug,
-    },
-    openGraph: {
-      title: `${post?.metadata.title} | Essential SEO Tools for SEO Pros in 2024`,
-      description: post?.metadata.description,
-      url: "https://seo.chuhai.tools/tools/about-" + post?.metadata.slug,
-      siteName: post?.metadata.title,
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/api/og?title=${post?.metadata.title}&description=${post?.metadata.description}`, // Dynamic og route
-          width: 800,
-          height: 600,
-        },
-        {
-          url: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/api/og?title=${post?.metadata.title}&description=${post?.metadata.description}`, // Dynamic og route
-          width: 800,
-          height: 600,
-          alt: `${post?.metadata.title} for Essential SEO Tools for SEO Pros in 2024`,
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: ` ${post?.metadata.title} | Essential SEO Tools for SEO Pros in 2024`,
-      description: post?.metadata.description,
-      site: "https://seo.chuhai.tools/tools/about-" + post?.metadata.slug,
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/api/og?title=${post?.metadata.title}&description=${post?.metadata.description}`, // Dynamic og route
-          width: 800,
-          height: 600,
-        },
-        {
-          url: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/api/og?title=${post?.metadata.title}&description=${post?.metadata.description}`, // Dynamic og route
-          width: 800,
-          height: 600,
-          alt: `${post?.metadata.title} for Essential SEO Tools for SEO Pros in 2024`,
-        },
-      ],
-    },
-
-    // twitter: {
-    //   card: "summary_large_image",
-    //   title: `about-${post.metadata.title}`,
-    //   description: post.metadata.description,
-    //   site: "https://chuhai.tools/about-" + post.metadata.slug,
-    //   images: "https://img.techrk1688.eu.org/file/1366731e13b3bc1da508f.png",
-    // },
-  };
+export default async function Page({ params }: Props) {
+  const { tool, tools } = await detail(params.slug);
+  const related = tools.filter(t => t.link !== tool.link && t.tags.some(tag => tool.tags.includes(tag))).slice(0, 3);
+  return <PostsDetail tool={tool} related={related} notes={await getNotes(tool)} />;
 }
-
-export default async ({ params }: { params: { slug: string } }) => {
-  const slug = params.slug.split("about-")[1];
-
-  const post = await getData(slug);
-
-  // console.log("post data", post);
-
-  return (
-    <section className="relatve">
-      <div className="mx-auto w-full max-w-7xl px-5 py-2">
-        {post && <PostsDetail post={post} />}
-      </div>
-    </section>
-  );
-};

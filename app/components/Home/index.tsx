@@ -1,89 +1,77 @@
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2024-04-07 14:33:31
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2024-06-06 16:27:08
- * @FilePath: /seo/app/components/Home/index.tsx
- * @Description:
- *
- * Copyright (c) 2024 by ${git_name_email}, All Rights Reserved.
- */
-import Link from "next/link";
-import { useCallback, useRef } from "react";
-import React, { useEffect, useState } from "react";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
-
 import Brand from "@/app/components/Brand";
-import Search from "@/app/components/Search";
-
-import { Item, Items } from "@/app/types/posts";
-import { getKeyByValue } from "@/app/services/posts";
-import { tabMap } from "@/app/config/tabMap";
-import PostsList from "@/app/components/PostsList";
 import Tab from "@/app/components/Tab";
-import ProductHunt from "@/app/components/ProductHunt";
+import Search from "@/app/components/Search";
+import PostsList from "@/app/components/PostsList";
+import GamsGoPromotion from "@/app/components/gamsgo-promotion";
+import { categories, getCatalog } from "@/app/lib/catalog";
+import { guides, homeFaq } from "@/app/lib/guides";
+import { breadcrumbs, collection, Schema } from "@/app/lib/seo";
 
-const getAllPosts = async () => {
-  const url = `${process.env.NEXT_PUBLIC_WEBSITE_URL}/api/posts/all`;
+const choices = [
+  ["Find queries to target", "keyword-research", "Start with a seed topic in Keyword Planner. Compare suggested phrases with queries already reaching your site in Search Console. Look for an existing page that nearly answers a specific question."],
+  ["Investigate a missing page", "technical-seo", "Use URL Inspection to see which version Google selected. Compare the canonical URL, internal links and sitemap entry. A crawler can show whether the same mistake affects an entire page template."],
+  ["Improve a slow landing page", "miscellaneous-tools", "Run PageSpeed Insights and check whether it has real visitor data for this URL. Use a repeatable lab test in GTmetrix to isolate one change, such as a smaller hero image."],
+  ["Measure results after a change", "seo-analytics", "Record the release date and compare equal periods with the same weekdays. Check clicks and impressions by page in Search Console, then look at conversions on those landing pages in your analytics."],
+];
 
-  const params = {
-    last_id: 0,
-    limit: 50,
-    tab: "On Page SEO",
-  };
-
-  const resp = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(params),
+export default async function Home({ slug = "", query = "" }: { slug?: string; query?: string }) {
+  const tools = await getCatalog();
+  const home = !slug && !query;
+  const guide = guides[slug];
+  const terms = query.toLowerCase().split(/\s+/);
+  const items = tools.filter(tool => {
+    if (!query) return tool.tags.includes(slug || "all-in-one-seo-tool");
+    const text = [tool.title, tool.description, tool.slug, tool.link, ...tool.tags.flatMap(tag => [tag, guides[tag].name])].join(" ").toLowerCase();
+    return terms.every(term => text.includes(term));
   });
-
-  const res = await resp.json();
-
-  return res;
-};
-
-const Home = async () => {
-  const entries = await getAllPosts();
-
-  console.log("entries", entries);
-
-  // 如果你的数据结构不止 results，需要根据实际情况修改
-  const allPosts = entries.data.rows;
-  const totalPostsCount = entries.data.totalCount;
-
-  console.log("home page allPosts", allPosts);
-
+  const title = query ? "Search results" : guide?.name || "SEO Tools Directory";
+  const path = slug ? "/categories/" + slug : "/";
+  const faq = home ? homeFaq : guide ? [guide] : [];
   return (
-    <>
-      <Brand count={totalPostsCount} />
-      <ProductHunt />
-      <Search />
-      <div className="flex flex-row md:flex-row items-center justify-center mx-auto text-center">
-        <Link
-          href="https://tally.so/r/mYOZMB"
-          target="_target"
-          className="inline-block text-sm text-orange-500 fond-bold mx-2 mt-4"
-          title="Submit your Tools for Essential SEO Tools for SEO Pros in 2024"
-        >
-          <h2>Submit your Tools 👉</h2>
-        </Link>
-        <span className="inline-block text-sm text-slate-300 mx-2 mt-4">|</span>
-        <Link
-          href="https://tally.so/r/w7WWja"
-          target="_target"
-          className="inline-block text-sm text-orange-500 fond-bold mx-2 mt-4"
-          title="Submit your Tally for Essential SEO Tools for SEO Pros in 2024"
-        >
-          <h2>Submit your Tally 👉</h2>
-        </Link>
+    <div className="site-shell">
+      {!query && <Schema nodes={[
+        ...collection(title, path, items, faq),
+        ...(slug ? [breadcrumbs([["Home", "/"], [title, path]])] : []),
+      ]} />}
+      {home && <GamsGoPromotion />}
+      {slug && <nav id="breadcrumb" aria-label="Breadcrumb" className="mt-4 text-sm"><a className="text-link" href="/">Home</a> / {title}</nav>}
+      <Brand title={title} text={query ? "Matches for “" + query + "”" : guide?.intro ||
+        "Search " + tools.length + " tools and guides across " + categories.length + " categories. Compare keyword research, technical audits, content optimization and analytics."} />
+      <Search query={query} />
+      <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-orange-800">
+        <a href="https://tally.so/r/mYOZMB" className="hover:underline">Submit a tool</a>
+        <a href="https://tally.so/r/w7WWja" className="hover:underline">Send feedback</a>
+        <a href="/#compare" className="hover:underline">Choosing a tool</a>
       </div>
-      <Tab selectedTag="all-in-one-seo-tool" />
-      <PostsList posts={allPosts} loading={false} />
-    </>
+      <section id="directory" className="mt-7 scroll-mt-4">
+        <Tab selected={slug} tools={tools} />
+        <h2 className="my-5 text-xl font-bold text-slate-950">{home ? "On-page SEO tools" : query ? "Results" : "Tools and resources"}
+          <span className="ml-3 text-sm font-normal text-slate-500">{items.length} listings</span>
+        </h2>
+        <PostsList posts={items} />
+      </section>
+      {home && <section id="compare" className="mt-10 scroll-mt-5 border-t border-slate-200 pt-7">
+        <h2 className="text-2xl font-bold text-slate-950">Which SEO tool fits your task?</h2>
+        <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <table className="w-full table-fixed text-left text-sm leading-6">
+            <thead className="bg-slate-100"><tr><th scope="col" className="w-1/3 p-3 sm:w-1/4 sm:px-5">Your goal</th><th scope="col" className="p-3 sm:px-5">What to check first</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">
+              {choices.map(([goal, category, answer]) => <tr key={category} className="align-top">
+                <th scope="row" className="p-3 [overflow-wrap:anywhere] sm:p-5"><a href={"/categories/" + category} className="text-link">{goal}</a></th>
+                <td className="p-3 sm:p-5">{answer}</td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-sm leading-6">For definitions and limitations, see the <a className="text-link" href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console Performance report</a> and the <a className="text-link" href="https://developers.google.com/speed/docs/insights/v5/about">PageSpeed Insights documentation</a>.</p>
+      </section>}
+      {faq.length > 0 && <section id="faq" className="mt-10 scroll-mt-5 border-t border-slate-200 pt-7">
+        <h2 className="mb-3 text-2xl font-bold text-slate-950">{home ? "SEO tool questions" : "Selection guide"}</h2>
+        {faq.map(({ question, answer }) => <details key={question} open={Boolean(slug)} className="border-b border-slate-200 py-4">
+          <summary className="cursor-pointer font-semibold text-slate-900">{question}</summary>
+          <p className="mt-3 max-w-4xl leading-7 text-slate-600">{answer}</p>
+        </details>)}
+      </section>}
+    </div>
   );
-};
-
-export default Home;
+}
