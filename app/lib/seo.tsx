@@ -3,7 +3,7 @@ import { origin, type Tool } from "./catalog";
 
 export const brand = "Awesome SEO Tools";
 export const homeTitle = "SEO Tools Directory for Keyword Research, Audits & Analytics";
-export const description = "Compare SEO tools for keyword research, technical audits, content and backlinks. Find practical guides and choose what to use for your next site review.";
+export const description = "Compare SEO tools for keyword research, technical audits and backlinks. Review step-by-step guides to SE Ranking, Whitespark and Ahrefs Keyword Generator.";
 export function metadataFor(title: string, text: string, path: string): Metadata {
   const url = origin + path;
   const image = origin + "/api/og?title=" + encodeURIComponent(title.split(" | ")[0]);

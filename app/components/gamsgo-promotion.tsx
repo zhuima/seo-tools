@@ -9,7 +9,7 @@ const offers = [
 
 export default function GamsGoPromotion() {
   return (
-    <section lang="zh-CN" data-nosnippet="" className={styles.promo} aria-label="GamsGo · 数字订阅优惠">
+    <aside lang="zh-CN" data-nosnippet="" className={styles.promo} aria-label="GamsGo · 数字订阅优惠">
       <a className={styles.link} href="https://www.gamsgo.com/share/5zGER" rel="sponsored nofollow noopener noreferrer" target="_blank">
         <div className={styles.label}><span>推广</span> GamsGo · 数字订阅优惠</div>
         <p className={styles.heading}>停止给自动续费送钱！<span>数字订阅“打折大招”来了 🚀</span></p>
@@ -28,6 +28,6 @@ export default function GamsGoPromotion() {
         </div>
         <p className={styles.note}>推广链接。以上为参考月价，实际套餐内容、订阅周期及价格以 GamsGo 结算页为准。</p>
       </a>
-    </section>
+    </aside>
   );
 }

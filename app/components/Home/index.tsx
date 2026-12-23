@@ -36,7 +36,7 @@ export default async function Home({ slug = "", query = "" }: { slug?: string; q
       {home && <GamsGoPromotion />}
       {slug && <nav id="breadcrumb" aria-label="Breadcrumb" className="mt-4 text-sm"><a className="text-link" href="/">Home</a> / {title}</nav>}
       <Brand title={title} text={query ? "Matches for “" + query + "”" : guide?.intro ||
-        "Search " + tools.length + " tools and guides across " + categories.length + " categories. Compare keyword research, technical audits, content optimization and analytics."} />
+        "Search " + tools.length + " tools and guides across " + categories.length + " categories. Compare SEO software for keyword research, technical audits, content optimization and analytics."} />
       <Search query={query} />
       <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-orange-800">
         <a href="https://tally.so/r/mYOZMB" className="hover:underline">Submit a tool</a>
@@ -52,6 +52,11 @@ export default async function Home({ slug = "", query = "" }: { slug?: string; q
       </section>
       {home && <section id="compare" className="mt-10 scroll-mt-5 border-t border-slate-200 pt-7">
         <h2 className="text-2xl font-bold text-slate-950">Which SEO tool fits your task?</h2>
+        <p className="mt-3 max-w-4xl leading-7">
+          Start with the question your business needs to answer. <a className="text-link" href="/tools/about-google-search-console">Google Search Console</a> reports the searches that showed your site.
+          For a fixed list of terms, <a className="text-link" href="/tools/about-seranking">SE Ranking</a> tracks positions by location and device.
+          A local shop looking for missing directory listings can compare nearby competitors with <a className="text-link" href="/tools/about-whitespark">Whitespark</a>.
+        </p>
         <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
           <table className="w-full table-fixed text-left text-sm leading-6">
             <thead className="bg-slate-100"><tr><th scope="col" className="w-1/3 p-3 sm:w-1/4 sm:px-5">Your goal</th><th scope="col" className="p-3 sm:px-5">What to check first</th></tr></thead>
@@ -63,6 +68,13 @@ export default async function Home({ slug = "", query = "" }: { slug?: string; q
             </tbody>
           </table>
         </div>
+        <h3 className="mt-6 text-lg font-semibold text-slate-950">How should I compare two SEO reports?</h3>
+        <p className="mt-2 max-w-4xl leading-7">
+          Suppose a product page gets 2,000 impressions and 4 clicks. Its click-through rate is 4 ÷ 2,000 = 0.2%.
+          A guide with 200 impressions and 6 clicks has a 3% rate and brings in two more clicks.
+          Before changing the product title, review its top queries and separate brand searches from product questions.
+          Match the date range, country and device in both reports.
+        </p>
         <p className="mt-4 text-sm leading-6">For definitions and limitations, see the <a className="text-link" href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console Performance report</a> and the <a className="text-link" href="https://developers.google.com/speed/docs/insights/v5/about">PageSpeed Insights documentation</a>.</p>
       </section>}
       {faq.length > 0 && <section id="faq" className="mt-10 scroll-mt-5 border-t border-slate-200 pt-7">

@@ -83,11 +83,15 @@ export const homeFaq: { question: string; answer: string }[] = [
     answer: "In Google Search Console, filter by page and compare queries with similar positions on the same device and in the same country. Check what those results look like. If readers want a calculator and your page offers a guide, changing the title alone is unlikely to solve the problem.",
   },
   {
+    question: "How do I choose between a hosted SEO platform and a desktop crawler?",
+    answer: "A hosted SEO platform can run scheduled checks while your computer is off. A desktop crawler gives you direct control over each test. For a software review, try both on the same 20 URLs. Compare the redirects they report, whether you can export the affected links, and what the next scheduled check would cost.",
+  },
+  {
     question: "How do I tell a crawling problem from an indexing problem?",
     answer: "Inspect a URL in Google Search Console and review the last crawl date, fetch result and indexing status. If the fetch failed, investigate access rules and server errors. If Google fetched the page but left it out of the index, check for a noindex directive, duplicate content or a different canonical URL.",
   },
   {
     question: "How can I check whether AI search answers cite my site?",
-    answer: "Keep a small set of questions your readers ask. Record the date, service and cited URLs for each answer, then repeat the checks periodically. Compare those citations with referral traffic in your analytics. A citation can appear without sending a click, and results may vary across sessions.",
+    answer: "Choose five questions your readers ask. Check each AI search platform once a week and record the date, question, answer and cited URLs. Count how many answers link directly to your domain. Compare those citations with referral traffic in your analytics. A citation can appear without sending a click, and results may vary across sessions.",
   },
 ];
