@@ -1,5 +1,6 @@
 // node scripts/check-directory.mjs [http://127.0.0.1:3212 | https://seo.chuhai.tools]
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:3212");
 const origin = "https://seo.chuhai.tools";
@@ -54,6 +55,13 @@ assert(all.has("/") && all.has("/privacy"), "Missing home or privacy page");
 const directories = paths.filter(path => path.startsWith("/categories/"));
 const tools = paths.filter(path => path.startsWith("/tools/about-"));
 assert(directories.length && tools.length, "Empty category or tool list");
+const baseline = JSON.parse(await readFile(new URL("../app/lib/snapshot.json", import.meta.url), "utf8"));
+const destinations = new Set(baseline.map(row => row.link.trim()));
+assert(tools.length >= destinations.size, "Fewer tools than published destinations in the snapshot");
+for (const row of baseline) {
+  const path = "/tools/about-" + row.slug.trim().replace(/\s+/g, "-");
+  assert(all.has(path), "Previously published tool missing from sitemap: " + path);
+}
 
 await check("/robots.txt", async () => {
   const rules = await read("/robots.txt");

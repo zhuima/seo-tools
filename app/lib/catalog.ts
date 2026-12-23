@@ -15,6 +15,7 @@ export const editorialDate = "2026-12-23";
 export type Tool = Row & { path: string; modified: string };
 
 function web(url?: string | null) {
+  url = url?.trim();
   if (!url || !/^https?:\/\//i.test(url)) return null;
   try {
     const target = new URL(url);
@@ -55,9 +56,14 @@ const original = new Map(snapshot.map(row => [row.link, row]));
 function normalize(rows: Row[]) {
   const byLink = new Map<string, Tool>();
   const paths = new Set<string>();
-  for (const row of rows) {
+  for (const record of rows) {
+    // Imported Notion URL fields may include leading spaces. Normalize before
+    // validation, deduplication and editorial lookups, including cached rows.
+    const link = web(record.link);
+    if (!link) continue;
+    const row = { ...record, link };
     const tags = row.tags.map(name => tabMap[name]).filter(tag => categories.includes(tag));
-    if (!tags.length || !web(row.link) || !row.title || !row.slug) continue;
+    if (!tags.length || !row.title || !row.slug) continue;
     const existing = byLink.get(row.link);
     if (existing) {
       existing.tags = Array.from(new Set([...existing.tags, ...tags]));
